@@ -186,7 +186,7 @@ def fig_phase(runs, picks):
 
 
 # =================================================================================
-# Figure 4: human-calibrated ideal observer
+# Figure 4: ideal observer with assumed efficiencies
 # =================================================================================
 def measured_half_points(runs):
     """For observers with a finite rho: photons at which the expectation stops following the briefing."""
@@ -246,7 +246,7 @@ def fig_calibration(cal, arrs, runs):
                Line2D([], [], ls="none", marker="o", ms=7, mfc=ORANGE, mec=SURFACE, mew=1.3,
                       label="where the trained observers actually switched (circle: from scratch, square: CORnet-S)")]
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.06, -0.13), fontsize=8.5, labelspacing=0.6)
-    fig.suptitle("Human-calibrated ideal observer: the certainty a briefing would need to override the screen",
+    fig.suptitle("Prior odds needed to override the screen under three assumed efficiencies",
                  x=0.06, y=1.0, ha="left", fontsize=11.5, fontweight="bold")
     fig.savefig(FIG / "fair4_human_calibrated.png")
     plt.close(fig)
@@ -338,7 +338,7 @@ def print_tables(runs, cal, pts):
             print(f"  {cond}: " + "; ".join(f"N={int(n):,}: {p:.2g}" for n, p in keep if int(n) in (7, 86, 582, 14035, 50000))
                   + f"   -> strength / sensory precision = {ratio.mean():.2f} ± {ratio.std():.2f}, grows as N^{slope:.2f}")
     if cal:
-        print("\n=== human-calibrated ideal observer ===")
+        print("\n=== ideal observer with assumed efficiencies ===")
         e = cal["evidence_nats_per_photon"]
         print(f"  evidence per photon used: {e['wave']:.2f} nats (fringe screen), {e['particle']:.2f} nats (two-band screen); "
               f"observer allows {cal['stray']:.0%} stray light")

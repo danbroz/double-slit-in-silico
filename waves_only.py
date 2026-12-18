@@ -543,6 +543,7 @@ def step5():
     by_weight = [min(1.0, math.exp(log_binomial_tail(m, p_bright, line * m))) for m in runs]
     by_count = [math.exp(log_binomial_tail(m, area_bright, line * m)) for m in runs]
     log10_count = [log_binomial_tail(m, area_bright, line * m) / math.log(10) for m in runs]
+    # Legacy rounded expectations. Their totals can differ from m, so they are not sample records.
     typical = {str(m): np.round(m * p_both.reshape(-1, 8).sum(1) / p_both.sum()).astype(int) for m in (100, 1000, 10000)}
     summary = {
         "share_of_intensity_on_bright_fringes": p_bright, "share_of_pixels_that_are_bright_fringes": area_bright,

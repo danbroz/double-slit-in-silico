@@ -16,16 +16,16 @@ an object prior. Here the hypothesis gets its best shot:
   3. How far to trust a briefing is learned from experience, not typed in: `rho` is the share
      of briefings that were right in the observer's past (1.0 = never wrong). A fourth
      observer, "template", simply expects whatever it was told (unlimited trust).
-  4. Every learned observer is trained from several seeds.
+  4. Each from-scratch condition uses three seeds. Each CORnet-S condition uses one.
 
 `calibrate` then replaces typed-in precisions with a statistically ideal observer that uses
-a human-sized fraction of the photons and weighs the briefing by Bayes' rule.
+an assumed fraction of the photons and weighs the briefing by Bayes' rule.
 
 Usage
     python fair_test.py list
     python fair_test.py run --observer learned_r099 --seed 0
     python fair_test.py all                       # every observer and seed, in parallel
-    python fair_test.py calibrate                 # human-calibrated ideal observer
+    python fair_test.py calibrate                 # ideal observer with assumed efficiencies
     python make_fair_figures.py                   # figures + tables from results_fair/
 """
 from __future__ import annotations
@@ -299,7 +299,7 @@ def build_observer(kind):
 
 def train_observer(observer, kind, rho, natural, steps, log_every=100):
     """MSE regression onto the clean image: the observer learns the expected screen given what
-    it sees and what it was told. Photon counts are log-uniform between 1 and 50,000."""
+    it sees and what it was told. Expected photon counts are log-uniform from 1 to 50,000. Training samples are Poisson."""
     params = [p for p in observer.parameters() if p.requires_grad]
     opt = torch.optim.Adam(params, lr=2e-3)
     sched = torch.optim.lr_scheduler.LambdaLR(
@@ -546,7 +546,7 @@ def cmd_all(args):
 
 
 # =================================================================================
-# Human-calibrated ideal observer (replaces typed-in precisions)
+# Ideal observer with assumed efficiencies (replaces typed-in precisions)
 # =================================================================================
 def cmd_calibrate(args):
     """

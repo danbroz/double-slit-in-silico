@@ -255,21 +255,29 @@ def fig_step5(s, a):
 
     ax = axes[1]
     bins = np.arange(a["intensity_bins"].size)
-    ax.plot(bins, a["intensity_bins"] / a["intensity_bins"].max(), color=INK2, lw=1.2, label="intensity of the wave")
-    for runs, colour in zip((100, 1000, 10000), RAMP):
-        rec = a[f"typical_{runs}"].astype(float)
-        ax.step(bins, rec / max(rec.max(), 1), where="mid", color=colour, lw=1.5, label=f"heaviest record, {runs:,} quanta")
-    ax.set_xlim(12, 68), ax.set_ylim(-0.03, 1.08), ax.set_yticks([]), ax.set_xlabel("pixel group across the screen")
-    ax.set_title("The record carrying the most weight is the fringe pattern")
-    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.2), borderaxespad=0, ncol=2)
-    tidy(ax, grid=None)
-    ax.spines["left"].set_visible(False)
+    # Expected counts sum to 100. Rounding each bin does not give a possible record in general.
+    expected = 100 * a["intensity_bins"]
+    ax.bar(bins, expected, width=0.82, color=BLUE)
+    ax.set_xlim(-0.8, bins[-1] + 0.8)
+    ax.set_xlabel("pixel group across the screen")
+    ax.set_ylabel("expected detections per group")
+    ax.set_title("Expected counts for 100 detections")
+    tidy(ax)
     title(fig, "Step 5. Many runs inside one wave, with nothing sampled", x=0.08, y=1.04)
     fig.savefig(FIG / "waves5_many_runs.png")
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------------
+def format_score(name, value):
+    """Keep four decimal places for CHSH so the half-unit in the pilot result survives."""
+    if value is None:
+        return ""
+    if name == "Bell test":
+        return f"{value:.4f}"
+    return f"{value:.4g}"
+
+
 def scorecard(s1, s2, s3, s4, s6):
     """Value and verdict for each model on each benchmark. None = not simulated."""
     slit, pair, bell = s6["double_slit"], s6["two_quanta"]["one_quantum_each_side"], s6["bell"]["chsh"]
@@ -280,7 +288,7 @@ def scorecard(s1, s2, s3, s4, s6):
          {"quantum wave": off["quantum_wave"], "pilot wave": off["pilot_wave"], "particles only": off["particles_only"],
           "classical wave": off["quantum_wave"]}, lambda v: v >= PASS["fringes"], "seen"),
         ("Fringes go when the path is marked", "contrast with marker on, at most 0.1 (and fringes without it)", "which_path",
-         {"quantum wave": on["quantum_wave"], "pilot wave": on["pilot_wave"], "particles only": None,
+         {"quantum wave": on["quantum_wave"], "pilot wave": on["pilot_wave"], "particles only": on["particles_only"],
           "classical wave": s2["marker"]["contrast_marker_fully_on"]}, lambda v: v <= PASS["which_path"], "seen"),
         ("One quantum, never two detectors", "coincidences relative to chance, at most 0.5", "anticorrelation",
          {"quantum wave": s3["anticorrelation"]["one_quantum"], "pilot wave": 0.0, "particles only": 0.0,
@@ -291,20 +299,24 @@ def scorecard(s1, s2, s3, s4, s6):
           "classical wave": two["classical_wave"]}, lambda v: v <= PASS["two_quantum"], "0.0044"),
         ("Bell test", "score above 2.2 (local ceiling 2)", "chsh",
          {"quantum wave": bell["quantum_wave"], "pilot wave": bell["pilot_wave"], "particles only": bell["particles_only"],
-          "classical wave": s3["bell_chsh"]["classical_wave_threshold_detectors"]}, lambda v: v >= PASS["chsh"], "2.42 to 2.70"),
+          "classical wave": s3["bell_chsh"]["classical_wave_threshold_detectors"]}, lambda v: v > PASS["chsh"], "2.42 to 2.70"),
         ("Straight tracks", "share of double firings on one line, at least 0.8", "tracks",
          {"quantum wave": s4["share_of_double_firings_within_one_atom_of_the_line"], "pilot wave": None,
           "particles only": 1.0, "classical wave": s4["share_on_the_line_if_firings_were_independent"]},
          lambda v: v >= PASS["tracks"], "seen"),
     ]
     table = []
+    open_fringe_pass = {}
     for name, criterion, key, values, ok, lab in rows:
         cells = {}
         for model, v in values.items():
-            if key == "which_path" and model == "particles only":
-                cells[model] = (on["particles_only"], False)          # no fringes to lose in the first place
-            else:
-                cells[model] = (v, None if v is None else bool(ok(v)))
+            verdict = None if v is None else bool(ok(v))
+            if key == "fringes":
+                open_fringe_pass[model] = verdict
+            if key == "which_path" and verdict is not None:
+                # Suppression requires fringes with the marker off for the same model.
+                verdict = verdict and open_fringe_pass[model]
+            cells[model] = (v, verdict)
         table.append((name, criterion, cells, lab))
     return table
 
@@ -365,7 +377,7 @@ def fig_step6(s6, a, table):
             if ok is None:
                 ax.text(j + 0.5, y + 0.48, "not simulated", ha="center", va="center", fontsize=8.5, color=INK2)
             else:
-                shown = "0" if value == 0 else (f"{value:.2f}" if abs(value) >= 0.1 else f"{value:.3f}")
+                shown = format_score(name, value)
                 ax.text(j + 0.5, y + 0.48, f"{'✓ pass' if ok else '✗ fail'}   {shown}", ha="center", va="center",
                         fontsize=9, color="white")
         ax.text(len(models) + 0.55, y + 0.48, lab, ha="center", va="center", fontsize=9, color=INK)
@@ -390,7 +402,7 @@ def fig_step7(s, a):
     groups = np.arange(a["group_weights"].size)
     ax.bar(groups, a["group_counts"], width=0.72, color=MAGENTA, label=f"where {rec['runs']:,} collapsing runs ended")
     ax.plot(groups, a["group_weights"] * rec["runs"], color=BLUE, lw=1.6, label="intensity of the wave (expected count)")
-    ax.set_xlim(12, 68), ax.set_xlabel("pixel group across the screen"), ax.set_ylabel("runs ending on this pixel group")
+    ax.set_xlim(-0.8, groups[-1] + 0.8), ax.set_xlabel("pixel group across the screen"), ax.set_ylabel("runs ending on this pixel group")
     ax.set_title("One pixel per run, fringes over many runs")
     ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.2), borderaxespad=0)
     tidy(ax)
@@ -409,13 +421,12 @@ def fig_step7(s, a):
             ax.annotate(f"{size:,}" + (" constituent" if size == 1 else ""), xy=(hits, value),
                         xytext=(-5 if size == 1 else 0, -15), textcoords="offset points",
                         ha="left" if size == 1 else "center", fontsize=8, color=INK)
-    ax.annotate("heaviest object interfered so far:\n" + powers(lab["cluster_of_170000_Da"]["expected_hits_in_one_second"])
-                + " hits, even in a 1 s flight,\nat the rate proposed for the rule",
-                xy=(fine[0], 0.3), xytext=(26, 0), textcoords="offset points", fontsize=8, color=INK, va="center",
-                arrowprops={"arrowstyle": "->", "color": INK, "lw": 0.9})
+    reference = powers(lab["cluster_of_170000_Da"]["expected_hits_in_one_second"])
+    ax.text(0.04, 0.30, f"170,000 Da reference mass\n{reference} expected hits in 1 s\nat the original GRW rate (off scale)",
+            transform=ax.transAxes, fontsize=8, color=INK, va="center")
     ax.set_xscale("log"), ax.set_xlim(fine[0], fine[-1]), ax.set_ylim(-0.08, 1.0)
     ax.set_xlabel("collapse hits expected during the flight (constituents × rate × time)"), ax.set_ylabel("fringe contrast")
-    ax.set_title("Larger objects lose their fringes")
+    ax.set_title("Contrast falls as the hit rate rises")
     ax.legend(handles=[Line2D([], [], color=BLUE, lw=1.8, label="quantum wave, any number of constituents"),
                        Line2D([], [], ls="none", marker="o", ms=7.5, mfc=MAGENTA, mec=SURFACE, mew=1.3,
                               label="collapsing wave, simulated (bars: one standard error)"),
@@ -460,14 +471,14 @@ def main():
             row = [name, criterion]
             for m in models:
                 value, ok = cells[m]
-                row += ["" if value is None else f"{value:.4g}", "not simulated" if ok is None else ("pass" if ok else "fail")]
+                row += [format_score(name, value), "not simulated" if ok is None else ("pass" if ok else "fail")]
             w.writerow(row + [lab])
     print(f"{'benchmark':<36}" + "".join(f"{m:>24}" for m in models) + f"{'lab':>16}")
     for name, _, cells, lab in table:
         line = f"{name:<36}"
         for m in models:
             value, ok = cells[m]
-            line += f"{'not simulated' if ok is None else ('pass' if ok else 'FAIL') + f' {value:.3g}':>24}"
+            line += f"{'not simulated' if ok is None else ('pass' if ok else 'FAIL') + ' ' + format_score(name, value):>24}"
         print(line + f"{lab:>16}")
     for m in models:
         done = [cells[m][1] for _, _, cells, _ in table if cells[m][1] is not None]

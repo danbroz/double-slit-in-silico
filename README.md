@@ -3,8 +3,9 @@
 Simulation code and saved results for two paper drafts about the double-slit experiment.
 
 - **Wave Goodbye to Particles.** A model that contains only a quantized wave is scored on six
-  observations usually cited as evidence for particles, next to four rival models.
-- **Double Slit: Not a Physics problem — a Neuroscience Issue.** Simulated observers built on
+  benchmarks. Three other models enter the scorecard. A separate collapse simulation repeats
+  the two fringe tests.
+- **Double Slit: A Physics Problem or a Neuroscience Issue?** Simulated observers built on
   predictive coding are told what to expect and are then shown a screen that may contradict it.
 
 Neither draft has been peer reviewed, and the code has had no independent review.
@@ -16,14 +17,15 @@ click rule, random number or particle position, passes 6 of 6 benchmarks. A clas
 a particles-only model pass 2 of 6 each. A pilot-wave model, which adds guided particles to the
 wave, matches the quantum wave on the 5 benchmarks on which it was scored.
 
-**The observers** (`double_slit_experiment.py`, `fair_test.py`). With 8 photons on the screen,
-observers whose briefings had been wrong at most 1 time in 100 reported what they had been
-told, against the screen, in 95.5% to 100% of trials. With 15,000 photons, none did so in
-2,400 trials.
+**The observers** (`double_slit_experiment.py`, `fair_test.py`). In Experiment 2, eight runs
+trained with cues at least 99% reliable made 1,578 errors in 1,600 misleading trials at eight
+hits. They made 134 errors in 1,600 uncued trials at the same hit count. At 15,000 hits, all
+12 runs together made zero errors in 2,400 misleading trials. Training uses Poisson samples
+with a varying expected count. The blinded test images have a fixed number of hits.
 
 What it does not show:
 
-- No person was tested. Every observer here is simulated.
+- No person was tested. The ideal observer uses assumed detection efficiencies. Every observer here is simulated.
 - The wave suite shows that particles are unnecessary for these benchmarks. It does not show
   that they are absent, and it does not derive the rule that weights outcomes by intensity.
 - In the observer experiments the percept is a weighted average of screen and expectation by
@@ -41,44 +43,29 @@ What it does not show:
 | `prepare_natural_images.py` | Turns the Imagenette archive into the photographs that Experiment 2's observers are trained on |
 | `make_figures.py`, `make_fair_figures.py` | Figures and summary tables for Experiments 1 and 2. `make_figures.py` also holds the plotting style the other figure scripts share |
 | `results_waves/`, `results/`, `results_fair/` | Saved results for the wave suite, Experiment 1 and Experiment 2: summaries (`.json`, `.csv`), arrays (`.npz`), trained networks (`.pt`), logs and figures |
+| `verify_results.py` | Compares an archived tree with a clean rerun of the same revision |
 
 ## Running it
 
-The saved results were produced with Python 3.13, NumPy 2.4, SciPy 1.16, Matplotlib 3.10,
-PyTorch 2.11 and Pillow 12.
+Use a clean directory so that missing runs cannot be mistaken for saved results.
+From the repository root, the commands below copy only the scripts and dependency list
+at the checked-out revision. Keep the original checkout clean for comparison.
 
 ```bash
-pip install -r requirements.txt
+archive="$PWD"
+rerun="$(mktemp -d)"
+git archive HEAD -- '*.py' requirements.txt | tar -x -C "$rerun"
+cd "$rerun"
+python -m pip install -r requirements.txt
+export CUDA_VISIBLE_DEVICES="" MPLBACKEND=Agg
 ```
 
-**Wave suite.** No graphics processor is needed. All seven steps took about three and a half
-minutes on a desktop CPU.
+The archive used Python 3.13.5, NumPy 2.4.4, SciPy 1.16.2, Matplotlib 3.10.8, PyTorch 2.11.0
+and Pillow 12.2.0. The requirements file lists these versions in comments. Use the same
+versions, CPU backend and thread counts for a close comparison. Wall times depend on
+the machine and other workloads.
 
-```bash
-python waves_only.py run
-python make_waves_figures.py
-```
-
-**Experiment 1.**
-
-```bash
-python double_slit_experiment.py list
-python double_slit_experiment.py all
-python make_figures.py
-```
-
-**Experiment 2.** Each learned observer took about 40 minutes to train on the machine used,
-with all of them running in parallel.
-
-```bash
-python fair_test.py list
-python fair_test.py all
-python fair_test.py calibrate
-python make_fair_figures.py
-```
-
-Adding `--reuse` to either `all` command scores the saved networks again without retraining
-them.
+### Inputs
 
 Two downloads are needed for the observer experiments. Neither is part of this repository.
 
@@ -94,12 +81,106 @@ Two downloads are needed for the observer experiments. Neither is part of this r
 python -I prepare_natural_images.py imagenette2-160.tgz data/imagenette_extracted data/natural_gray_160.npy
 ```
 
+The input SHA-256 digests for the archived setup are
+
+```text
+1d3f7974a188f2c83c38a754af599133b21535421c96a542861c144f66e7e8b3  weights/cornet_s-1d3f7974.pth
+64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5  imagenette2-160.tgz
+8fa8256f471f586d82fd158baf068689cc8bc9ae76a3f6f161eaab23528fc65f  data/natural_gray_160.npy
+```
+
+### Wave suite
+
+The wave suite needs neither download. All seven steps run on a CPU. Steps 2, 5 and 7
+read the first step's output.
+
+```bash
+python waves_only.py run
+python make_waves_figures.py
+```
+
+The step 5 arrays named `typical_*` are legacy rounded expectations. Rounding the 80
+bins separately changes the total. The figure now shows `100 * intensity_bins` for 100
+detections. The Bell score uses the strict criterion S > 2.2. The marked-path criterion
+also requires open-slit contrast of at least 0.5 for that model.
+
+### Starting script and Experiment 1
+
+The historical script writes a single illustration in its working directory. Its band
+counter differs from the readout in Experiment 1.
+
+```bash
+mkdir -p results/original
+(cd results/original && python ../../double_slit_original.py)
+```
+
+Run the eleven primary models, then the twelve additional seed runs. The launcher
+multiplies `--threads` by four for CORnet-S, so `--threads 3` restores the original
+12 threads per CORnet-S job. The other arms use one or two threads. Lower `--jobs`
+to limit the number of simultaneous runs.
+
+```bash
+python double_slit_experiment.py all --jobs 4 --only \
+  baseline_z8 latent_z2 latent_z32 latent_z128 wavediet_z8 photon_z8 \
+  photon_z8_wavediet hires_objects hires_wavediet
+python double_slit_experiment.py all --jobs 1 --threads 3 --only cornet_z8 cornet_z8_photon
+python double_slit_experiment.py all --jobs 4 --sessions-only --replicates 1 2 \
+  --only baseline_z8 latent_z2 latent_z32 latent_z128 photon_z8
+python double_slit_experiment.py all --jobs 2 --sessions-only --replicates 3 4 --only baseline_z8
+python make_figures.py
+```
+
+The 132 rows in `results/summary.csv` cover the 11 primary runs. The repeat directories
+contain separate session summaries. The two sets account for 13,200 and 14,400
+blinded trials, respectively.
+
+### Experiment 2 and ideal observer
+
+```bash
+python fair_test.py all
+python fair_test.py calibrate
+python make_fair_figures.py
+```
+
+There are nine from-scratch runs, two CORnet-S readouts and one fixed template.
+Each learned observer uses 1,500 updates. CORnet-S reuses 200 batches of frozen
+features. The other learned models sample new batches. The 288 summary rows cover
+28,800 blinded trials. Extra diagnostic sweeps are separate from those trials.
+
+For either experiment, `--reuse` can rescore existing networks. Omit it for fresh training.
+
+### Comparing the results
+
+Run the comparison from the fresh directory after all the simulations and plots finish.
+
+```bash
+python verify_results.py "$archive" "$rerun" --report "$rerun/comparison"
+```
+
+For a quick test of the comparison and scoring rules, run `python -m unittest test_results`
+in the checkout with saved results. This test needs no downloads.
+
+The checker compares the two trees for missing or additional outputs, JSON values,
+NumPy array contents, model tensors, CSV cells and figure pixels. It writes a SHA-256
+inventory and a list of differences. The allowed numerical error for floating-point
+wave results is `1e-12 + 1e-10 * abs(value)`. Observer values and tensors must match
+exactly. Timing fields and progress logs are excluded. The checker requires fresh
+commitment roots and successful built-in audit flags. The ephemeral blinding keys are
+unavailable after the run, so it cannot independently authenticate the original trials.
+The checker exits with a nonzero status for discrepancies outside these rules.
+
+The papers refer to [the original archived calculations](https://github.com/danbroz/double-slit-in-silico/tree/3a3ae520d9e092f4b37f907445350233f109be8c).
+The updated plots and scorecard have different labels or displayed precision. Compare
+results generated with the same plotting revision on both sides.
+
 ## Where the code came from
 
 - `double_slit_original.py` was written by Google Gemini Carbon, an AI system, in a
   conversation in Google's AI Mode.
-- The rest of the code was written by Anthropic Claude Fable 5.2 Max, an AI system, working
+- The remaining original code was written by Anthropic Claude Fable 5.2 Max, an AI system, working
   with the owner of this repository, who proposed the hypotheses and directed the work.
+- OpenAI GPT-6.3 Astra Extra High added the results checker and revised the plotting,
+  scoring and reproduction instructions.
 - The CORnet-S network definition in `double_slit_experiment.py` is adapted from
   [CORnet](https://github.com/dicarlolab/CORnet) (Kubilius et al., 2019), which is licensed
   GPL-3.0. A comment above it lists the changes.

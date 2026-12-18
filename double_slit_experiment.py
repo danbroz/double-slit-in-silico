@@ -260,7 +260,7 @@ def render_dense(clean):
 
 
 def render_photon_limited(clean, n_lo=25, n_hi=50_000):
-    """Photon-limited input matched to the test screens: N ~ log-uniform(25, 50k) hits + PSF."""
+    """Poisson training image with log-uniform expected hits. Test sessions instead fix the hit count."""
     log_n = torch.empty(clean.shape[0], 1, 1, 1, device=device).uniform_(math.log(n_lo), math.log(n_hi))
     p = clean / clean.sum(dim=(2, 3), keepdim=True)
     return _finish_screen(torch.poisson(p * log_n.exp()))
