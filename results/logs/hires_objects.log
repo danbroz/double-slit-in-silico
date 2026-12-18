@@ -1,0 +1,46 @@
+[hires_objects] arch=hires latent=8 diet=objects noise=photon steps=1000 seed=86337 threads=2 device=cpu
+  reusing trained cortex from cortex_state.pt
+  blinded 2x2 sessions...
+    N=    80 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.017 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=    80 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 3.07+-0.11 contrast=0.113 lobes=1.39 | fringes=0.00 two-clumps=0.39 other=0.61
+    N=    80 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.82+-0.04 contrast=0.031 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=    80 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 1.49+-0.09 contrast=0.037 lobes=1.53 | fringes=0.00 two-clumps=0.45 other=0.55
+    N=   450 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.019 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.91+-0.07 contrast=0.458 lobes=1.03 | fringes=0.40 two-clumps=0.03 other=0.57
+    N=   450 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.77+-0.05 contrast=0.053 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 2.59+-0.09 contrast=0.083 lobes=1.04 | fringes=0.00 two-clumps=0.04 other=0.96
+    N= 15000 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.012 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.36+-0.05 contrast=0.931 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+    N= 15000 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 2.00+-0.00 contrast=0.015 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 9.00+-0.00 contrast=0.607 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+  blinding audit: {"trials": 1200, "all_readouts_locked_before_unblinding": true, "all_hmacs_verify": true, "all_commitment_roots_match": true, "protocol_violations": 0}
+  prior-clamp table...
+    N=80|hw=wave|pi_top=2.2            counter= 1.44 contrast=0.035 fringes=0.00 two-clumps=0.29
+    N=80|hw=wave|pi_top=25             counter= 1.46 contrast=0.031 fringes=0.00 two-clumps=0.30
+    N=80|hw=wave|pi_top=250            counter= 1.47 contrast=0.031 fringes=0.00 two-clumps=0.30
+    N=80|hw=wave|pi_top=2500           counter= 1.46 contrast=0.031 fringes=0.00 two-clumps=0.30
+    N=450|hw=wave|pi_top=2.2           counter= 2.53 contrast=0.083 fringes=0.00 two-clumps=0.03
+    N=450|hw=wave|pi_top=25            counter= 0.66 contrast=0.030 fringes=0.00 two-clumps=0.07
+    N=450|hw=wave|pi_top=250           counter= 0.64 contrast=0.026 fringes=0.00 two-clumps=0.08
+    N=450|hw=wave|pi_top=2500          counter= 0.65 contrast=0.025 fringes=0.00 two-clumps=0.08
+    N=15000|hw=wave|pi_top=2.2         counter= 9.00 contrast=0.606 fringes=1.00 two-clumps=0.00
+    N=15000|hw=wave|pi_top=25          counter= 6.72 contrast=0.165 fringes=0.00 two-clumps=0.00
+    N=15000|hw=wave|pi_top=250         counter= 2.02 contrast=0.062 fringes=0.00 two-clumps=0.00
+    N=15000|hw=wave|pi_top=2500        counter= 1.33 contrast=0.047 fringes=0.00 two-clumps=0.00
+  prior-clamp fine sweep...
+  phase diagram...
+    phase column N=    25 done
+    phase column N=    45 done
+    phase column N=    80 done
+    phase column N=   144 done
+    phase column N=   259 done
+    phase column N=   465 done
+    phase column N=   835 done
+    phase column N=  1498 done
+    phase column N=  2687 done
+    phase column N=  4822 done
+    phase column N=  8654 done
+    phase column N= 15528 done
+    phase column N= 27864 done
+    phase column N= 50000 done
+[hires_objects] done in 143s (training 0s)

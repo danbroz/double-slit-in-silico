@@ -1,0 +1,58 @@
+{
+ "double_slit": {
+  "fringe_contrast": {
+   "quantum_wave": 0.8827720380157583,
+   "pilot_wave": 0.883607680235019,
+   "particles_only": 0.032006928868089216
+  },
+  "fringe_contrast_marker_on": {
+   "quantum_wave": 2.4184683175785303e-14,
+   "pilot_wave": 0.025896145023090778,
+   "particles_only": 0.032006928868089216
+  },
+  "pilot_vs_wave_ks_p": 0.7868882293700938,
+  "pilot_vs_wave_ks_p_marker_on": 0.77118927708517,
+  "particles_only_vs_wave_ks_p": 2.7249882791846834e-07
+ },
+ "two_quanta": {
+  "one_quantum_each_side": {
+   "quantum_wave": 0.003315673743209054,
+   "pilot_wave": 0.0055,
+   "pilot_wave_pairs": 2000,
+   "particles_only": 0.5
+  },
+  "norm": 1.0000000000004146
+ },
+ "single_quantum": {
+  "share_transmitted": {
+   "quantum_wave": 0.4999999999997683,
+   "pilot_wave": 0.4985
+  },
+  "both_detectors_fire": {
+   "quantum_wave": 0.0,
+   "pilot_wave": 0.0,
+   "particles_only": 0.0
+  }
+ },
+ "bell": {
+  "chsh": {
+   "quantum_wave": 2.82842712474619,
+   "pilot_wave": 2.8114999999999997,
+   "pilot_wave_standard_error": 0.022493317063074534,
+   "particles_only": 2.0
+  },
+  "correlations_pilot_wave": {
+   "a,b": -0.6995,
+   "a,b2": 0.7015,
+   "a2,b": -0.71,
+   "a2,b2": -0.7005
+  },
+  "correlations_quantum_wave": {
+   "a,b": -0.7071067811865476,
+   "a,b2": 0.7071067811865475,
+   "a2,b": -0.7071067811865476,
+   "a2,b2": -0.7071067811865476
+  },
+  "share_of_pairs_whose_first_outcome_changes_when_the_far_setting_changes": 0.33325
+ }
+}

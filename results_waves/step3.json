@@ -1,0 +1,55 @@
+{
+ "anticorrelation": {
+  "one_quantum": 0.0,
+  "classical_steady_wave": {
+   "mean_energy_0.01": 0.9999999999999976,
+   "mean_energy_0.1": 0.9999999999999982,
+   "mean_energy_1": 0.9999999999999993
+  },
+  "classical_flickering_wave": 1.6666290912817434,
+  "lowest_value_over_20000_random_classical_waves": 1.0
+ },
+ "two_quantum_interference": {
+  "barrier_height": 1.7574412017015675,
+  "barrier_transmission": 0.4999999999997683,
+  "plateau_coincidence": 0.4999975096684669,
+  "relative_coincidence_at_zero_delay": {
+   "quantum_wave": 0.006598625089899539,
+   "classical_wave": 0.5032993125449498,
+   "independent_particles": 1.0
+  }
+ },
+ "bell_chsh": {
+  "quantum_wave": 2.82842712474619,
+  "classical_wave_intensity_clicks": 1.414213562373095,
+  "classical_wave_threshold_detectors": 2.0,
+  "best_of_all_16_local_deterministic_rules": 2.0
+ },
+ "lab": {
+  "anticorrelation_1986": {
+   "value": 0.18,
+   "err": 0.06,
+   "note": "alpha = 0.18 +- 0.06 against a classical floor of 1 (Grangier, Roger & Aspect 1986)"
+  },
+  "anticorrelation_2016": {
+   "value": 0.0028,
+   "err": 0.0012,
+   "note": "g2(0), quantum-dot source (Somaschi et al. 2016)"
+  },
+  "two_quantum_coincidence_2016": {
+   "value": 0.0043999999999999595,
+   "err": 0.0045,
+   "note": "1 - indistinguishability 0.9956 (Somaschi et al. 2016)"
+  },
+  "chsh_1982": {
+   "value": 2.697,
+   "err": 0.015,
+   "note": "Aspect, Grangier & Roger 1982"
+  },
+  "chsh_2015": {
+   "value": 2.42,
+   "err": 0.2,
+   "note": "loophole-free, Hensen et al. 2015"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "parameters": {
+  "nx": 640,
+  "nz": 520,
+  "z0": 40,
+  "z_screen": 320,
+  "kz": 0.7853981633974483,
+  "sx": 2.0,
+  "sz": 10.0,
+  "slit_sep": 64,
+  "depth_in": 90
+ },
+ "t_end": 261.6295090390226,
+ "norm_drift": 6.572520305780927e-14,
+ "share_of_wave_inside_pixel_channels": 0.9979178040437857,
+ "share_still_in_front_of_screen": 0.002082195956082562,
+ "fringe_period_sites": 37.64705882352941,
+ "fringe_contrast_pixel_records": 0.6520791023534351,
+ "fringe_contrast_free_wave": 0.6515521752857959,
+ "pixel_records_vs_free_wave": {
+  "total_variation_distance": 0.0012637016953758184,
+  "correlation": 0.9999991568889766
+ },
+ "pixels_fired": {
+  "one_quantum": {
+   "none": 0.0020821959562142833,
+   "exactly_one": 0.9979178040437857,
+   "two_or_more": 0.0
+  },
+  "classical_wave_same_energy": {
+   "none": 0.36864623628803017,
+   "exactly_one": 0.37316051736493777,
+   "two_or_more": 0.25819324634703206
+  }
+ },
+ "fock_space_check": {
+  "one_quantum": {
+   "none": 6.136481611836772e-32,
+   "exactly_one": 1.0,
+   "two_or_more": 0.0
+  },
+  "classical_wave_same_energy": {
+   "none": 0.36787985511081084,
+   "exactly_one": 0.4622017089601413,
+   "two_or_more": 0.16991843592904718
+  },
+  "classical_wave_predicted_by_independent_clicks": {
+   "none": 0.3678794411714424,
+   "exactly_one": 0.46220119625585343,
+   "two_or_more": 0.16991936257270424
+  }
+ }
+}

@@ -1,0 +1,55 @@
+[cornet_z8] arch=cornet latent=8 diet=objects noise=dense steps=250 seed=100657 threads=12 device=cpu
+  training cortex (50,601 trainable parameters)...
+    extracted V1-V4 features for 16,000 training images in 398s
+    step    0  loss 0.19628
+    step   50  loss 0.01306
+    step  100  loss 0.00492
+    step  150  loss 0.00232
+    step  200  loss 0.00121
+    step  249  loss 0.00093
+  v4_decoding_accuracy|N=80=1.000  v4_decoding_accuracy|N=450=1.000  v4_decoding_accuracy|N=15000=1.000
+  blinded 2x2 sessions...
+    N=    80 A_matched_observed     hw=ON  told=OBSERVED   counter= 1.02+-0.03 contrast=0.008 lobes=1.02 | fringes=0.00 two-clumps=0.02 other=0.98
+    N=    80 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 3.04+-0.09 contrast=0.230 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=    80 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.55+-0.07 contrast=0.036 lobes=1.42 | fringes=0.00 two-clumps=0.42 other=0.58
+    N=    80 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 0.43+-0.05 contrast=0.022 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=   450 A_matched_observed     hw=ON  told=OBSERVED   counter= 1.89+-0.03 contrast=0.012 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.05+-0.05 contrast=0.656 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+    N=   450 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.83+-0.04 contrast=0.058 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 1.07+-0.07 contrast=0.115 lobes=1.06 | fringes=0.00 two-clumps=0.06 other=0.94
+    N= 15000 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.012 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.82+-0.07 contrast=0.944 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+    N= 15000 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.99+-0.01 contrast=0.015 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 7.04+-0.02 contrast=0.728 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+  blinding audit: {"trials": 1200, "all_readouts_locked_before_unblinding": true, "all_hmacs_verify": true, "all_commitment_roots_match": true, "protocol_violations": 0}
+  prior-clamp table...
+    N=80|hw=wave|pi_top=2.2            counter= 0.46 contrast=0.023 fringes=0.00 two-clumps=0.00
+    N=80|hw=wave|pi_top=25             counter= 0.71 contrast=0.013 fringes=0.00 two-clumps=0.00
+    N=80|hw=wave|pi_top=250            counter= 0.73 contrast=0.012 fringes=0.00 two-clumps=0.00
+    N=80|hw=wave|pi_top=2500           counter= 0.73 contrast=0.012 fringes=0.00 two-clumps=0.00
+    N=450|hw=wave|pi_top=2.2           counter= 0.92 contrast=0.117 fringes=0.00 two-clumps=0.12
+    N=450|hw=wave|pi_top=25            counter= 0.96 contrast=0.022 fringes=0.00 two-clumps=0.09
+    N=450|hw=wave|pi_top=250           counter= 0.97 contrast=0.013 fringes=0.00 two-clumps=0.10
+    N=450|hw=wave|pi_top=2500          counter= 0.97 contrast=0.012 fringes=0.00 two-clumps=0.10
+    N=15000|hw=wave|pi_top=2.2         counter= 7.04 contrast=0.727 fringes=1.00 two-clumps=0.00
+    N=15000|hw=wave|pi_top=25          counter= 3.78 contrast=0.219 fringes=0.00 two-clumps=1.00
+    N=15000|hw=wave|pi_top=250         counter= 2.00 contrast=0.036 fringes=0.00 two-clumps=1.00
+    N=15000|hw=wave|pi_top=2500        counter= 2.00 contrast=0.012 fringes=0.00 two-clumps=1.00
+  prior-clamp fine sweep...
+  phase diagram...
+    phase column N=    25 done
+    phase column N=    45 done
+    phase column N=    80 done
+    phase column N=   144 done
+    phase column N=   259 done
+    phase column N=   465 done
+    phase column N=   835 done
+    phase column N=  1498 done
+    phase column N=  2687 done
+    phase column N=  4822 done
+    phase column N=  8654 done
+    phase column N= 15528 done
+    phase column N= 27864 done
+    phase column N= 50000 done
+  v4_fringe_vs_smooth_accuracy|N=80=0.762  v4_fringe_vs_smooth_accuracy|N=450=1.000  v4_fringe_vs_smooth_accuracy|N=15000=1.000
+[cornet_z8] done in 672s (training 465s)

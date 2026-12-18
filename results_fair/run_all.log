@@ -1,0 +1,26 @@
+started  template__s0
+started  learned_r100__s0
+started  learned_r100__s1
+started  learned_r100__s2
+started  learned_r099__s0
+started  learned_r099__s1
+started  learned_r099__s2
+started  learned_r090__s0
+started  learned_r090__s1
+started  learned_r090__s2
+started  cornet_r100__s0
+started  cornet_r099__s0
+finished template__s0 in 237s
+finished cornet_r100__s0 in 1558s
+finished cornet_r099__s0 in 1593s
+finished learned_r090__s0 in 2355s
+finished learned_r090__s2 in 2372s
+finished learned_r100__s1 in 2377s
+finished learned_r100__s0 in 2385s
+finished learned_r099__s0 in 2390s
+finished learned_r099__s1 in 2390s
+finished learned_r090__s1 in 2396s
+finished learned_r099__s2 in 2398s
+finished learned_r100__s2 in 2405s
+all observers done
+exit code: 0

@@ -1,0 +1,17 @@
+[baseline_z8] arch=orig latent=8 diet=objects noise=dense steps=250 seed=15880 threads=1 device=cpu
+  reusing trained cortex from cortex_state.pt
+  blinded 2x2 sessions...
+    N=    80 A_matched_observed     hw=ON  told=OBSERVED   counter= 1.76+-0.04 contrast=0.030 lobes=1.88 | fringes=0.00 two-clumps=0.88 other=0.12
+    N=    80 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 5.38+-0.10 contrast=0.458 lobes=1.33 | fringes=0.43 two-clumps=0.19 other=0.38
+    N=    80 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 2.10+-0.07 contrast=0.083 lobes=1.99 | fringes=0.00 two-clumps=0.99 other=0.01
+    N=    80 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 1.29+-0.05 contrast=0.065 lobes=1.70 | fringes=0.00 two-clumps=0.70 other=0.30
+    N=   450 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.018 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.03+-0.06 contrast=0.695 lobes=1.23 | fringes=1.00 two-clumps=0.00 other=0.00
+    N=   450 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.91+-0.04 contrast=0.063 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 1.59+-0.06 contrast=0.148 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.012 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.74+-0.08 contrast=0.943 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+    N= 15000 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.99+-0.01 contrast=0.016 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 7.00+-0.00 contrast=0.719 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+  blinding audit: {"trials": 1200, "all_readouts_locked_before_unblinding": true, "all_hmacs_verify": true, "all_commitment_roots_match": true, "protocol_violations": 0}
+[baseline_z8] done in 32s (training 0s)

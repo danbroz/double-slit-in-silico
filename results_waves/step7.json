@@ -1,0 +1,208 @@
+{
+ "records": {
+  "runs": 20000,
+  "pixel_groups": 80,
+  "pointer_displacement_in_r_c": 2.0,
+  "share_of_runs_ending_in_one_record": 1.0,
+  "hits_per_run_median": 416.0,
+  "hits_per_run_90th_percentile": 647.0,
+  "hits_per_pointer_median": 5.2,
+  "seconds_to_one_record_for_pointers_of_1e23_nucleons": 5.200000000000001e-07,
+  "outcomes_vs_wave_weights": {
+   "total_variation_distance": 0.01649557025898222,
+   "same_distance_from_sampling_alone_mean": 0.02128230758701373,
+   "same_distance_from_sampling_alone_5th_to_95th_percentile": [
+    0.018148074719709983,
+    0.024732798105301577
+   ],
+   "share_of_sampling_alone_draws_below_it": 0.01,
+   "chi_square_p": 0.887974403548188,
+   "bins_in_test": 80
+  },
+  "fringe_contrast_on_pixel_groups": {
+   "wave_weights": 0.6054509989665283,
+   "collapse_outcomes": 0.613332897409774
+  }
+ },
+ "size_scan": {
+  "parameters": {
+   "rate": 0.0001,
+   "r_c": 2.5,
+   "n": 1024,
+   "dx": 0.2,
+   "steps": 100,
+   "trajectories": 20000,
+   "batch": 4000,
+   "sizes": [
+    1,
+    10,
+    100,
+    300,
+    1000,
+    3000,
+    10000
+   ]
+  },
+  "quantum_wave_fringe_contrast": 0.8827720380157583,
+  "rows": [
+   {
+    "constituents": 1,
+    "expected_hits_during_flight": 0.001,
+    "mean_hits_per_run": 0.00115,
+    "share_of_runs_with_no_hit": 0.99885,
+    "fringe_contrast": 0.8820832994601305,
+    "fringe_contrast_standard_error": 0.00016261355872691463,
+    "predicted_reduction_factor": 0.99944225264752,
+    "energy_gain": 0.0002568914284536294,
+    "energy_gain_standard_error": 0.00014103757237482887,
+    "predicted_energy_gain": 4e-05,
+    "predicted_fringe_contrast": 0.8822796742487116,
+    "sigmas_from_prediction": -1.2076163274356189
+   },
+   {
+    "constituents": 10,
+    "expected_hits_during_flight": 0.01,
+    "mean_hits_per_run": 0.0098,
+    "share_of_runs_with_no_hit": 0.9902,
+    "fringe_contrast": 0.877954827209609,
+    "fringe_contrast_standard_error": 0.00041788595819409536,
+    "predicted_reduction_factor": 0.9944365043697958,
+    "energy_gain": 0.0006670234151130249,
+    "energy_gain_standard_error": 0.0003046088164189567,
+    "predicted_energy_gain": 0.0004,
+    "predicted_fringe_contrast": 0.8778607396397912,
+    "sigmas_from_prediction": 0.2251513073674019
+   },
+   {
+    "constituents": 100,
+    "expected_hits_during_flight": 0.1,
+    "mean_hits_per_run": 0.10295,
+    "share_of_runs_with_no_hit": 0.90185,
+    "fringe_contrast": 0.8333792092889912,
+    "fringe_contrast_standard_error": 0.0012968271220417313,
+    "predicted_reduction_factor": 0.945737440835121,
+    "energy_gain": 0.0038782350633130647,
+    "energy_gain_standard_error": 0.0009326226628109002,
+    "predicted_energy_gain": 0.004,
+    "predicted_fringe_contrast": 0.8348705680738274,
+    "sigmas_from_prediction": -1.150005856207103
+   },
+   {
+    "constituents": 300,
+    "expected_hits_during_flight": 0.30000000000000004,
+    "mean_hits_per_run": 0.30015,
+    "share_of_runs_with_no_hit": 0.7411,
+    "fringe_contrast": 0.7480144528457398,
+    "fringe_contrast_standard_error": 0.0020251563190846833,
+    "predicted_reduction_factor": 0.8458858264332096,
+    "energy_gain": 0.010168326596048908,
+    "energy_gain_standard_error": 0.0015959113821457003,
+    "predicted_energy_gain": 0.012000000000000002,
+    "predicted_fringe_contrast": 0.7467243549290885,
+    "sigmas_from_prediction": 0.6370362151768783
+   },
+   {
+    "constituents": 1000,
+    "expected_hits_during_flight": 1.0,
+    "mean_hits_per_run": 0.9999,
+    "share_of_runs_with_no_hit": 0.3666,
+    "fringe_contrast": 0.5037238574441845,
+    "fringe_contrast_standard_error": 0.002806780843782896,
+    "predicted_reduction_factor": 0.5724081738765394,
+    "energy_gain": 0.041851092855877604,
+    "energy_gain_standard_error": 0.0029445707760486035,
+    "predicted_energy_gain": 0.04,
+    "predicted_fringe_contrast": 0.5053059302298712,
+    "sigmas_from_prediction": -0.563660960274516
+   },
+   {
+    "constituents": 3000,
+    "expected_hits_during_flight": 3.0,
+    "mean_hits_per_run": 2.97665,
+    "share_of_runs_with_no_hit": 0.0521,
+    "fringe_contrast": 0.16574087641220456,
+    "fringe_contrast_standard_error": 0.002776449382394494,
+    "predicted_reduction_factor": 0.18755017784861674,
+    "energy_gain": 0.11600174716940287,
+    "energy_gain_standard_error": 0.004760874198195142,
+    "predicted_energy_gain": 0.12,
+    "predicted_fringe_contrast": 0.16556405272964134,
+    "sigmas_from_prediction": 0.06368698226031504
+   },
+   {
+    "constituents": 10000,
+    "expected_hits_during_flight": 10.0,
+    "mean_hits_per_run": 10.03405,
+    "share_of_runs_with_no_hit": 0.0001,
+    "fringe_contrast": 0.0029401383176643646,
+    "fringe_contrast_standard_error": 0.0038991433404580826,
+    "predicted_reduction_factor": 0.003776228518201005,
+    "energy_gain": 0.3982089968571777,
+    "energy_gain_standard_error": 0.007628483240066329,
+    "predicted_energy_gain": 0.4,
+    "predicted_fringe_contrast": 0.0033335489450255283,
+    "sigmas_from_prediction": -0.10089668242741359
+   }
+  ],
+  "agreement_with_prediction": {
+   "contrast_chi_square": 3.5693087646277295,
+   "sizes": 7,
+   "contrast_chi_square_p": 0.8278307879394231,
+   "largest_contrast_deviation_in_sigmas": 1.2076163274356189,
+   "hit_count_deviations_in_sigmas": [
+    0.6708203932499367,
+    -0.28284271247461973,
+    1.3192801067248734,
+    0.03872983346205557,
+    -0.014142135623729393,
+    -1.906519516466257,
+    1.5227622926773827
+   ],
+   "energy_gain_deviations_in_sigmas": [
+    1.537827295248725,
+    0.8766109210239105,
+    -0.13056184622400133,
+    -1.1477287676765684,
+    0.6286460732866586,
+    -0.8398148457930003,
+    -0.2347784069860197
+   ]
+  },
+  "share_of_flight_that_counts": 0.5579029513938691,
+  "expected_hits_at_half_contrast": 1.242415331964423,
+  "one_quantum_marked_path": {
+   "fringe_contrast": 1.5047375104273656e-05,
+   "fringe_contrast_standard_error": 1.4057487225192867e-05
+  },
+  "largest_change_in_any_probability_for_one_quantum": 0.000999500166624978
+ },
+ "laboratory": {
+  "proposed": {
+   "rate_per_particle_per_second": 1e-16,
+   "localization_length_metres": 1e-07
+  },
+  "one_particle": {
+   "years_between_hits": 316856780.7351077,
+   "expected_hits_in_one_microsecond": 9.999999999999999e-23
+  },
+  "molecule_of_25000_Da": {
+   "nucleons": 25000,
+   "years_between_hits": 12674.271229404309,
+   "expected_hits_in_one_second": 2.5e-12
+  },
+  "cluster_of_170000_Da": {
+   "nucleons": 170000,
+   "years_between_hits": 1863.8634160888691,
+   "expected_hits_in_one_second": 1.7e-11
+  },
+  "body_hit_once_per_second": {
+   "nucleons": 1e+16,
+   "mass_in_nanograms": 16.6054,
+   "times_heavier_than_25000_Da": 400000000000.0,
+   "times_heavier_than_170000_Da": 58823529411.76471
+  },
+  "body_of_1e23_nucleons": {
+   "seconds_between_hits": 1.0000000000000002e-07
+  }
+ }
+}

@@ -1,0 +1,7 @@
+benchmark,pass mark,quantum wave (value),quantum wave (verdict),pilot wave (value),pilot wave (verdict),particles only (value),particles only (verdict),classical wave (value),classical wave (verdict),lab
+Fringes build up,"fringe contrast, at least 0.5",0.8828,pass,0.8836,pass,0.03201,fail,0.8828,pass,seen
+Fringes go when the path is marked,"contrast with marker on, at most 0.1 (and fringes without it)",2.418e-14,pass,0.0259,pass,0.03201,fail,6.431e-05,pass,seen
+"One quantum, never two detectors","coincidences relative to chance, at most 0.5",0,pass,0,pass,0,pass,1,fail,0.0028 to 0.18
+Two quanta leave together,"one-in-each-output relative to unrelated quanta, at most 0.25",0.006599,pass,0.011,pass,1,fail,0.5033,fail,0.0044
+Bell test,score above 2.2 (local ceiling 2),2.828,pass,2.811,pass,2,fail,2,fail,2.42 to 2.70
+Straight tracks,"share of double firings on one line, at least 0.8",0.9866,pass,,not simulated,1,pass,0.08333,fail,seen

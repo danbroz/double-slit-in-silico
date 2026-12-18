@@ -1,0 +1,252 @@
+{
+ "stray": 0.02,
+ "efficiencies": [
+  0.5,
+  0.05,
+  0.005
+ ],
+ "evidence_nats_per_photon": {
+  "wave": 0.9318103169815208,
+  "particle": 0.9725912720231322
+ },
+ "N": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  9,
+  11,
+  13,
+  16,
+  19,
+  23,
+  27,
+  33,
+  39,
+  47,
+  57,
+  68,
+  82,
+  98,
+  118,
+  141,
+  170,
+  204,
+  245,
+  294,
+  354,
+  425,
+  510,
+  613,
+  736,
+  885,
+  1063,
+  1277,
+  1534,
+  1842,
+  2213,
+  2659,
+  3194,
+  3837,
+  4609,
+  5537,
+  6651,
+  7990,
+  9598,
+  11530,
+  13850,
+  16638,
+  19987,
+  24010,
+  28843,
+  34648,
+  41622,
+  50000
+ ],
+ "log10_odds": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5,
+  4.75,
+  5.0,
+  5.25,
+  5.5,
+  5.75,
+  6.0,
+  6.25,
+  6.5,
+  6.75,
+  7.0,
+  7.25,
+  7.5,
+  7.75,
+  8.0,
+  8.25,
+  8.5,
+  8.75,
+  9.0,
+  9.25,
+  9.5,
+  9.75,
+  10.0,
+  10.25,
+  10.5,
+  10.75,
+  11.0,
+  11.25,
+  11.5,
+  11.75,
+  12.0
+ ],
+ "regimes": {
+  "8": {
+   "wave|0.5": {
+    "median_evidence_nats": 3.1383764367143803,
+    "log10_odds_needed": 1.3629795686002453
+   },
+   "wave|0.05": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   },
+   "wave|0.005": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   },
+   "particle|0.5": {
+    "median_evidence_nats": 3.2676183741579385,
+    "log10_odds_needed": 1.419108628862468
+   },
+   "particle|0.05": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   },
+   "particle|0.005": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   }
+  },
+  "80": {
+   "wave|0.5": {
+    "median_evidence_nats": 37.114716081598,
+    "log10_odds_needed": 16.11871639164389
+   },
+   "wave|0.05": {
+    "median_evidence_nats": 3.190490145991855,
+    "log10_odds_needed": 1.3856122649709628
+   },
+   "wave|0.005": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   },
+   "particle|0.5": {
+    "median_evidence_nats": 38.443796222216164,
+    "log10_odds_needed": 16.69592856272156
+   },
+   "particle|0.05": {
+    "median_evidence_nats": 3.2032568943686806,
+    "log10_odds_needed": 1.3911567933428655
+   },
+   "particle|0.005": {
+    "median_evidence_nats": 0.0,
+    "log10_odds_needed": 0.0
+   }
+  },
+  "450": {
+   "wave|0.5": {
+    "median_evidence_nats": 210.0180682035765,
+    "log10_odds_needed": 91.20968812079406
+   },
+   "wave|0.05": {
+    "median_evidence_nats": 20.742845567402416,
+    "log10_odds_needed": 9.008503368894194
+   },
+   "wave|0.005": {
+    "median_evidence_nats": 1.7855409008231888,
+    "log10_odds_needed": 0.7754505604400723
+   },
+   "particle|0.5": {
+    "median_evidence_nats": 219.12774478685333,
+    "log10_odds_needed": 95.16597039283445
+   },
+   "particle|0.05": {
+    "median_evidence_nats": 21.484870033119243,
+    "log10_odds_needed": 9.330760499792222
+   },
+   "particle|0.005": {
+    "median_evidence_nats": 1.5187587091059827,
+    "log10_odds_needed": 0.6595885267072342
+   }
+  },
+  "15000": {
+   "wave|0.5": {
+    "median_evidence_nats": 7016.330823998009,
+    "log10_odds_needed": 3047.153760070031
+   },
+   "wave|0.05": {
+    "median_evidence_nats": 700.6353445570545,
+    "log10_odds_needed": 304.2820639675123
+   },
+   "wave|0.005": {
+    "median_evidence_nats": 69.78133458933554,
+    "log10_odds_needed": 30.30564855199294
+   },
+   "particle|0.5": {
+    "median_evidence_nats": 7324.604478464007,
+    "log10_odds_needed": 3181.0353071207637
+   },
+   "particle|0.05": {
+    "median_evidence_nats": 731.4778250285432,
+    "log10_odds_needed": 317.6767830444886
+   },
+   "particle|0.005": {
+    "median_evidence_nats": 72.57713244072231,
+    "log10_odds_needed": 31.519848131367183
+   }
+  },
+  "50000": {
+   "wave|0.5": {
+    "median_evidence_nats": 23295.971709205496,
+    "log10_odds_needed": 10117.311963882212
+   },
+   "wave|0.05": {
+    "median_evidence_nats": 2325.669457833731,
+    "log10_odds_needed": 1010.0254122681167
+   },
+   "wave|0.005": {
+    "median_evidence_nats": 232.0936868807696,
+    "log10_odds_needed": 100.79700749689938
+   },
+   "particle|0.5": {
+    "median_evidence_nats": 24309.658054610896,
+    "log10_odds_needed": 10557.550350072452
+   },
+   "particle|0.05": {
+    "median_evidence_nats": 2430.3753574716065,
+    "log10_odds_needed": 1055.4986067035618
+   },
+   "particle|0.005": {
+    "median_evidence_nats": 242.8991908350805,
+    "log10_odds_needed": 105.48977823844037
+   }
+  }
+ }
+}

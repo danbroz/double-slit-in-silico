@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Downloads that are not redistributed here (see README)
+weights/
+data/

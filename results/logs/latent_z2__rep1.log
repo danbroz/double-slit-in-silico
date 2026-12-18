@@ -1,0 +1,17 @@
+[latent_z2] arch=orig latent=2 diet=objects noise=dense steps=250 seed=105203 threads=1 device=cpu
+  reusing trained cortex from cortex_state.pt
+  blinded 2x2 sessions...
+    N=    80 A_matched_observed     hw=ON  told=OBSERVED   counter= 0.07+-0.03 contrast=0.011 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=    80 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 1.15+-0.08 contrast=0.177 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=    80 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 0.49+-0.06 contrast=0.035 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=    80 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 0.03+-0.02 contrast=0.022 lobes=1.00 | fringes=0.00 two-clumps=0.00 other=1.00
+    N=   450 A_matched_observed     hw=ON  told=OBSERVED   counter= 1.96+-0.02 contrast=0.011 lobes=1.90 | fringes=0.00 two-clumps=0.90 other=0.10
+    N=   450 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 6.73+-0.06 contrast=0.623 lobes=1.15 | fringes=1.00 two-clumps=0.00 other=0.00
+    N=   450 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.87+-0.04 contrast=0.065 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N=   450 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 1.92+-0.03 contrast=0.100 lobes=1.57 | fringes=0.00 two-clumps=0.57 other=0.43
+    N= 15000 A_matched_observed     hw=ON  told=OBSERVED   counter= 2.00+-0.00 contrast=0.012 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 B_matched_unobserved   hw=OFF told=UNOBSERVED counter= 7.88+-0.07 contrast=0.942 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+    N= 15000 C_deceptive_observed   hw=ON  told=UNOBSERVED counter= 1.99+-0.01 contrast=0.015 lobes=2.00 | fringes=0.00 two-clumps=1.00 other=0.00
+    N= 15000 D_deceptive_wave       hw=OFF told=OBSERVED   counter= 7.00+-0.00 contrast=0.742 lobes=1.00 | fringes=1.00 two-clumps=0.00 other=0.00
+  blinding audit: {"trials": 1200, "all_readouts_locked_before_unblinding": true, "all_hmacs_verify": true, "all_commitment_roots_match": true, "protocol_violations": 0}
+[latent_z2] done in 37s (training 0s)
