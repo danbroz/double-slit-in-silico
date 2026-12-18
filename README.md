@@ -81,7 +81,7 @@ Two downloads are needed for the observer experiments. Neither is part of this r
 python -I prepare_natural_images.py imagenette2-160.tgz data/imagenette_extracted data/natural_gray_160.npy
 ```
 
-The input SHA-256 digests for the archived setup are
+The following SHA-256 digests identify the inputs used in the rerun.
 
 ```text
 1d3f7974a188f2c83c38a754af599133b21535421c96a542861c144f66e7e8b3  weights/cornet_s-1d3f7974.pth
@@ -92,7 +92,10 @@ The input SHA-256 digests for the archived setup are
 ### Wave suite
 
 The wave suite needs neither download. All seven steps run on a CPU. Steps 2, 5 and 7
-read the first step's output.
+read the first step's output. The reference machine left the OpenMP, MKL and OpenBLAS
+thread counts at their defaults for the wave suite. The script requests eight workers for
+the parallel Fourier transforms. Limiting BLAS to one thread can change the last few
+digits of an array without changing the figure or benchmark verdict.
 
 ```bash
 python waves_only.py run
@@ -107,11 +110,14 @@ also requires open-slit contrast of at least 0.5 for that model.
 ### Starting script and Experiment 1
 
 The historical script writes a single illustration in its working directory. Its band
-counter differs from the readout in Experiment 1.
+counter differs from the readout in Experiment 1. The reference illustration reproduced
+byte for byte on this CPU with 12 PyTorch threads. With one thread, the mean band
+count in the correctly cued, marked 80-hit condition was 0.81 instead of 0.75. These
+counts come from the starting script and do not enter the primary results.
 
 ```bash
 mkdir -p results/original
-(cd results/original && python ../../double_slit_original.py)
+(cd results/original && OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 python ../../double_slit_original.py)
 ```
 
 Run the eleven primary models, then the twelve additional seed runs. The launcher
