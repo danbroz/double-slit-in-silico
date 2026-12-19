@@ -8,7 +8,8 @@ Simulation code and saved results for two paper drafts about the double-slit exp
 - **Double Slit: A Physics Problem or a Neuroscience Issue?** Simulated observers built on
   predictive coding are told what to expect and are then shown a screen that may contradict it.
 
-Neither draft has been peer reviewed, and the code has had no independent review.
+Neither draft has been peer reviewed. The repository includes clean-room rerun checks plus
+independent re-implementation, convergence, multi-seed and matched-envelope control scripts.
 
 ## What the code shows
 
@@ -44,6 +45,9 @@ What it does not show:
 | `make_figures.py`, `make_fair_figures.py` | Figures and summary tables for Experiments 1 and 2. `make_figures.py` also holds the plotting style the other figure scripts share |
 | `results_waves/`, `results/`, `results_fair/` | Saved results for the wave suite, Experiment 1 and Experiment 2: summaries (`.json`, `.csv`), arrays (`.npz`), trained networks (`.pt`), logs and figures |
 | `verify_results.py` | Compares an archived tree with a clean rerun of the same revision |
+| `independent_waves_check.py` | Independent wave re-implementation (`expm_multiply`, analytic partial trace), HOM/Mott convergence, and multi-seed pilot-wave and GRW checks |
+| `independent_observer_check.py` | From-scratch ideal observer, exact closed-form vs. 35-step Adam audit, and matched-envelope physical lattice control |
+| `results_independent/` | Saved JSON reports from the independent verification, convergence, multi-seed and matched-envelope checks |
 
 ## Running it
 
@@ -179,6 +183,39 @@ The papers refer to [the original archived calculations](https://github.com/danb
 The updated plots and scorecard have different labels or displayed precision. Compare
 results generated with the same plotting revision on both sides.
 
+### Independent verification, convergence and matched-envelope control
+
+Two standalone scripts test robustness beyond same-code reproducibility. Neither imports
+`waves_only.py`.
+
+```bash
+python independent_waves_check.py --archive results_waves --out results_independent/independent_waves.json
+python independent_observer_check.py --rerun "$rerun" --out results_independent --jobs 10
+```
+
+Saved summaries live under `results_independent/`:
+
+- **Wave suite (`independent_waves.json`)**: `expm_multiply` reproduces the Step 1 lattice
+  distribution to `5.0e-15` max absolute difference vs. Chebyshev; analytic partial trace
+  matches Step 2 to `1.1e-16`; HOM zero-delay coincidence converges from `0.00660` to `0.00684`
+  at `2x` finer spacing and `4x` finer time step; Step 4 Mott track alignment (`98.66%`) and
+  enhancement (`22.58x`) match to 7–8 digits at `dt = 0.05` and `n = 400`; across 10 independent
+  seeds, pilot-wave two-quanta splits average `6.4 / 2,000` (normalized `0.0064`, matching the
+  wave's `0.0066`), pilot-wave Bell scores average `2.824 ± 0.029`, GRW 80-pointer TV distances
+  average `0.0208 ± 0.0027`, and a 5-seed plus `steps = 200` GRW size scan confirms agreement
+  with the analytic reduction curve while isolating upward Rayleigh bias in `|mean_chi|` near
+  zero contrast at `10,000` constituents.
+- **Observer suite (`independent_observer.json`)**: a from-scratch ideal observer matches the
+  archived KL divergence (`0.932 / 0.973` nats/hit) and Table 7 medians; replacing 35-step Adam
+  with the exact closed-form minimum changes `79 / 13,200` (0.60%) primary Experiment 1 and
+  `32 / 28,800` (0.11%) Experiment 2 classifications while leaving Experiment 2's misleading-cue
+  totals identical (`1,578 / 1,600` at 8 hits, `0 / 2,400` at 15,000 hits); and the
+  matched-envelope physical lattice control (10 observers, 24,000 blinded trials on Step 1/2
+  unmarked fringes vs. marked smooth envelope) reduces per-hit evidence ~5–6× (`0.145 / 0.196`
+  nats/hit), raising uncued errors at 8 hits to `35.4%` and misleading-cue errors across the six
+  high-reliability runs to `1,200 / 1,200` (8 hits) and `1,182 / 1,200` (80 hits), while all
+  10 runs still make `0 / 2,000` errors at 15,000 hits.
+
 ## Where the code came from
 
 - `double_slit_original.py` was written by Google Gemini Carbon, an AI system, in a
@@ -187,6 +224,11 @@ results generated with the same plotting revision on both sides.
   with the owner of this repository, who proposed the hypotheses and directed the work.
 - OpenAI GPT-6.3 Astra Extra High added the results checker and revised the plotting,
   scoring and reproduction instructions.
+- Google Gemini Neon Extra High reran all simulations cleanly from scratch, verified all
+  211 outputs, added the independent wave and observer verification suites (alternative
+  propagator, grid/time-step convergence, multi-seed checks, exact-vs.-Adam audit and
+  matched-envelope physical-stimulus control), and fixed the template summary print grid in
+  `make_fair_figures.py`.
 - The CORnet-S network definition in `double_slit_experiment.py` is adapted from
   [CORnet](https://github.com/dicarlolab/CORnet) (Kubilius et al., 2019), which is licensed
   GPL-3.0. A comment above it lists the changes.

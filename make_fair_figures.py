@@ -335,7 +335,7 @@ def print_tables(runs, cal, pts):
             keep = [(n, p) for n, p in zip(n_grid, need) if p is not None]
             ratio = np.array([p / mf.pi_sensory(n) for n, p in keep])
             slope = np.polyfit(np.log10([n for n, _ in keep]), np.log10([p for _, p in keep]), 1)[0] if len(keep) > 3 else float("nan")
-            print(f"  {cond}: " + "; ".join(f"N={int(n):,}: {p:.2g}" for n, p in keep if int(n) in (7, 86, 582, 14035, 50000))
+            print(f"  {cond}: " + "; ".join(f"N={int(n):,}: {p:.2g}" for n, p in keep if int(n) in (7, 86, 581, 14001, 50000))
                   + f"   -> strength / sensory precision = {ratio.mean():.2f} ± {ratio.std():.2f}, grows as N^{slope:.2f}")
     if cal:
         print("\n=== ideal observer with assumed efficiencies ===")

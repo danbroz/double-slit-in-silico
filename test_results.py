@@ -57,3 +57,23 @@ class ComparisonTests(unittest.TestCase):
             self.assertTrue(compare(base, new))
             (new / "results/results.json").unlink()
             self.assertTrue(compare(base, new))
+
+
+class IndependentVerificationTests(unittest.TestCase):
+    def test_saved_independent_reports(self):
+        root = Path(__file__).resolve().parent / "results_independent"
+        waves = json.loads((root / "independent_waves.json").read_text())
+        self.assertLess(waves["step1"]["max_abs_diff_vs_chebyshev_p_both"], 1e-12)
+        self.assertLess(waves["step2"]["max_env_coherence_diff_vs_archive"], 1e-14)
+        self.assertTrue(waves["step6"]["double_slit_10seeds"]["all_10_seeds_pass_open_and_marked"])
+        self.assertTrue(waves["step6"]["bell_10seeds"]["all_10_seeds_pass_chsh"])
+        self.assertAlmostEqual(waves["step4"]["larger_box_n400_dt0.1"]["aligned_fraction"], 0.98663189, places=6)
+
+        obs = json.loads((root / "independent_observer.json").read_text())
+        self.assertEqual(obs["exact_vs_adam"]["exp2_exact_vs_adam"]["high_rel_8_misled_exact"], 1578)
+        self.assertEqual(obs["exact_vs_adam"]["exp2_exact_vs_adam"]["all_15000_misled_exact"], 0)
+        matched = obs["matched_envelope_observers"]
+        self.assertEqual(matched["total_blinded_trials"], 24000)
+        self.assertTrue(matched["all_audits_passed"])
+        self.assertEqual(matched["all10_at_15000"]["misled_of_2000"], 0)
+
