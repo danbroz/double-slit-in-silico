@@ -1,0 +1,4 @@
+2026-12-19 09:57:06 MST start learned held-out (commit 2e5fc66)
+2026-12-19 11:40:00 MST end learned rc=0; start CORnet-S held-out
+2026-12-19 12:18:09 MST end CORnet-S rc=0
+2026-12-19 12:18:22 MST CORnet-S runs finished at 12:18:09 MST (driver's last status line failed on a tail option; all runs rc=0)

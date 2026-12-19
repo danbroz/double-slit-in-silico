@@ -9,7 +9,9 @@ Simulation code and saved results for two paper drafts about the double-slit exp
   predictive coding are told what to expect and are then shown a screen that may contradict it.
 
 Neither draft has been peer reviewed. The repository includes clean-room rerun checks plus
-independent re-implementation, convergence, multi-seed and matched-envelope control scripts.
+independent re-implementation, convergence, multi-seed and matched-envelope control scripts. It
+also holds a held-out replication of Experiment 2, whose predictions were committed before its
+networks were trained, and a check of how much the wave-suite verdicts depend on their pass marks.
 
 ## What the code shows
 
@@ -23,6 +25,18 @@ trained with cues at least 99% reliable made 1,578 errors in 1,600 misleading tr
 hits. They made 134 errors in 1,600 uncued trials at the same hit count. At 15,000 hits, all
 12 runs together made zero errors in 2,400 misleading trials. Training uses Poisson samples
 with a varying expected count. The blinded test images have a fixed number of hits.
+
+**The held-out replication** (`heldout_analysis.py`). Twelve predictions and the scoring code
+were committed in `2e5fc66` before 25 new Experiment 2 networks were trained with seeds that had
+never been run. 10 of 12 held. At eight hits, the 14 new networks trained with cues at least 99%
+reliable followed 2,746 of 2,800 false cues (98.1%) and erred on 289 of 2,800 uncued trials; the
+seven trained with 90% reliable cues followed 452 of 1,400 (32.3%). At 15,000 hits none of the
+5,000 misleading trials in the 25 runs followed the cue. Networks trained with 99% reliable cues
+followed false cues more often than an ideal observer with the same sensitivity and prior odds
+(median gap +0.314); those trained with 90% reliable cues did so much less (median gap +0.101).
+Two predictions failed narrowly: under H1 one network followed 169 of 200 false cues against a
+registered 85% (170), and under B3 the median gap at 90% reliability was +0.101 against a
+registered band of ±0.10. All scores are in `results_heldout/analysis.json`.
 
 What it does not show:
 
@@ -48,6 +62,11 @@ What it does not show:
 | `independent_waves_check.py` | Independent wave re-implementation (`expm_multiply`, analytic partial trace), HOM/Mott convergence, and multi-seed pilot-wave and GRW checks |
 | `independent_observer_check.py` | From-scratch ideal observer, exact closed-form vs. 35-step Adam audit, and matched-envelope physical lattice control |
 | `results_independent/` | Saved JSON reports from the independent verification, convergence, multi-seed and matched-envelope checks |
+| `preregistration/` | The twelve predictions for the held-out replication and the rules for scoring them, committed in `2e5fc66` before any held-out network was trained |
+| `heldout_analysis.py` | Scores the registered predictions on the held-out runs and compares each network with an ideal observer of matched sensitivity |
+| `results_heldout/` | The 25 held-out Experiment 2 runs with their logs, plus `analysis.json`, `run_metrics.csv` and two figures |
+| `scorecard_margins.py` | For each wave-suite benchmark, the range of pass marks that leaves every verdict unchanged |
+| `results_robustness/` | Output of `scorecard_margins.py` |
 
 ## Running it
 
@@ -159,6 +178,30 @@ features. The other learned models sample new batches. The 288 summary rows cove
 
 For either experiment, `--reuse` can rescore existing networks. Omit it for fresh training.
 
+### Held-out replication of Experiment 2
+
+The predictions and the scoring code were committed in `2e5fc66` before these networks were
+trained. The runs reuse Experiment 2 unchanged, with seeds that had never been run: 3 to 9 for
+each observer trained from scratch and 1 and 2 for each CORnet-S observer. Each run from
+scratch used one thread and each CORnet-S run six, as `fair_test.py all` assigns them.
+
+```bash
+python fair_test.py all --only learned_r100 learned_r099 learned_r090 \
+  --seeds 3 4 5 6 7 8 9 --out results_heldout --jobs 21
+python fair_test.py all --only cornet_r100 cornet_r099 --seeds 1 2 --out results_heldout --jobs 4
+python heldout_analysis.py
+```
+
+`python heldout_analysis.py --dry-run` applies the same scoring to the published runs only.
+
+### Pass-mark margins for the wave suite
+
+```bash
+python scorecard_margins.py
+```
+
+This reads `results_waves/scorecard.csv` and needs no other input.
+
 ### Comparing the results
 
 Run the comparison from the fresh directory after all the simulations and plots finish.
@@ -182,6 +225,12 @@ The checker exits with a nonzero status for discrepancies outside these rules.
 The papers refer to [the original archived calculations](https://github.com/danbroz/double-slit-in-silico/tree/3a3ae520d9e092f4b37f907445350233f109be8c).
 The updated plots and scorecard have different labels or displayed precision. Compare
 results generated with the same plotting revision on both sides.
+
+On 19 December 2026 a third rerun of revision `41182fc`, from a fresh copy and following the
+commands above, matched the archive in all 211 files: 176 byte for byte and 35 in every value
+except elapsed times and blinding commitment roots. `independent_waves_check.py` reproduced all
+271 values in its saved report and `independent_observer_check.py` all 288, including the
+matched-envelope control (24,000 blinded trials, all audits passed). Only elapsed times differed.
 
 ### Independent verification, convergence and matched-envelope control
 
@@ -218,7 +267,7 @@ Saved summaries live under `results_independent/`:
 
 ## Where the code came from
 
-- `double_slit_original.py` was written by Google Gemini Carbon, an AI system, in a
+- `double_slit_original.py` was written by Google Gemini Carbon High, an AI system, in a
   conversation in Google's AI Mode.
 - The remaining original code was written by Anthropic Claude Fable 5.2 Max, an AI system, working
   with the owner of this repository, who proposed the hypotheses and directed the work.
@@ -229,6 +278,10 @@ Saved summaries live under `results_independent/`:
   propagator, grid/time-step convergence, multi-seed checks, exact-vs.-Adam audit and
   matched-envelope physical-stimulus control), and fixed the template summary print grid in
   `make_fair_figures.py`.
+- Anthropic Claude Opus 5.5 Max reran the complete pipeline from a fresh copy of revision
+  `41182fc`, registered and ran the held-out replication of Experiment 2, and wrote
+  `heldout_analysis.py`, `scorecard_margins.py`, the `--seeds` option in `fair_test.py` and
+  their tests.
 - The CORnet-S network definition in `double_slit_experiment.py` is adapted from
   [CORnet](https://github.com/dicarlolab/CORnet) (Kubilius et al., 2019), which is licensed
   GPL-3.0. A comment above it lists the changes.

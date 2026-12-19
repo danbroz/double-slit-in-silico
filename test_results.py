@@ -77,3 +77,42 @@ class IndependentVerificationTests(unittest.TestCase):
         self.assertTrue(matched["all_audits_passed"])
         self.assertEqual(matched["all10_at_15000"]["misled_of_2000"], 0)
 
+
+
+class HeldoutAnalysisTests(unittest.TestCase):
+    def test_ideal_observer_is_monotone(self):
+        import math
+        import heldout_analysis as ha
+        etas = np.array([0.1, 0.3, 0.6, 1.0])
+        lo = math.log(99)
+        err, follow = ha.ideal_tables(8, etas, [lo], samples=4000)
+        self.assertTrue(np.all(np.diff(err) <= 1e-12))          # more of the hits detected, fewer errors
+        self.assertTrue(np.all(np.diff(follow[lo]) <= 1e-12))   # and a false cue followed less often
+        self.assertTrue(np.all(follow[lo] >= err))              # a prior for the cue can only add following
+
+    def test_wilson_interval(self):
+        import heldout_analysis as ha
+        lo, hi = ha.wilson(0, 200)
+        self.assertEqual(lo, 0.0)
+        self.assertLess(hi, 0.02)
+        lo, hi = ha.wilson(100, 200)
+        self.assertAlmostEqual((lo + hi) / 2, 0.5, places=9)
+
+    def test_registered_predictions_parse(self):
+        spec = json.loads((Path(__file__).resolve().parent / "preregistration" / "heldout_predictions.json").read_text())
+        ids = [p["id"] for p in spec["predictions"]]
+        self.assertEqual(ids, [f"H{i}" for i in range(1, 10)] + ["B1", "B2", "B3"])
+
+
+class ScorecardMarginTests(unittest.TestCase):
+    def test_margins_bracket_the_marks_used(self):
+        import scorecard_margins as sm
+        m = sm.margins()
+        bell = m["Bell test"]["interval"]
+        self.assertEqual(bell["from"], 2.0)
+        self.assertAlmostEqual(bell["below"], 2.8115)
+        self.assertTrue(bell["from"] <= 2.2 < bell["below"])
+        two = m["Two quanta leave together"]["interval"]
+        self.assertTrue(two["from"] <= 0.25 < two["below"])
+        fringes = m["Fringes build up"]["interval"]
+        self.assertTrue(fringes["above"] < 0.5 <= fringes["up_to"])

@@ -306,8 +306,8 @@ def summarise(metrics, rng):
 # =================================================================================
 # Figures
 # =================================================================================
-SHADE = OrderedDict([("learned_r100", "#0f4a96"), ("learned_r099", "#338ced"), ("learned_r090", "#9dc8f7"),
-                     ("cornet_r100", "#0f4a96"), ("cornet_r099", "#338ced")])
+SHADE = OrderedDict([("learned_r100", "#0e3d7e"), ("learned_r099", "#257de0"), ("learned_r090", "#6aabf1"),
+                     ("cornet_r100", "#0e3d7e"), ("cornet_r099", "#257de0")])
 
 
 def _marker(name):
@@ -315,38 +315,39 @@ def _marker(name):
 
 
 def fig_runs(disc, held, path):
-    fig, axes = plt.subplots(1, len(REGIMES), figsize=(12.4, 3.9), sharey=True, gridspec_kw={"wspace": 0.08})
+    """One panel per observer type; each line is one trained network across the four hit counts."""
     names = list(GROUPS)
-    for ax, n in zip(axes, REGIMES):
-        for i, name in enumerate(names):
-            for metrics, filled, dx in ((disc, False, -0.17), (held, True, 0.17)):
-                vals = [m[f"follow|{n}"] for m in metrics if m["observer"] == name]
-                if not vals:
-                    continue
-                jitter = np.linspace(-0.07, 0.07, len(vals)) if len(vals) > 1 else np.zeros(1)
-                ax.plot(i + dx + jitter, vals, ls="none", marker=_marker(name), ms=6.5,
-                        mfc=SHADE[name] if filled else mf.SURFACE, mec=SHADE[name], mew=1.4, zorder=3)
-        ax.set_xticks(range(len(names)), [("scratch" if k.startswith("learned") else "CORnet-S") + "\n"
-                                           + GROUP_LABEL[k].split(", ")[1] for k in names], fontsize=7.5)
-        ax.set_xlim(-0.6, len(names) - 0.4), ax.set_ylim(-0.05, 1.05)
-        ax.set_title(f"{n:,} hits"), ax.grid(axis="y"), ax.set_axisbelow(True)
-        ax.tick_params(length=2.5, color=mf.AXIS)
+    fig, axes = plt.subplots(1, len(names), figsize=(7.3, 2.55), sharey=True, gridspec_kw={"wspace": 0.12})
+    xs = np.arange(len(REGIMES))
+    for ax, name in zip(axes, names):
+        for metrics, filled in ((disc, False), (held, True)):
+            for m in (m for m in metrics if m["observer"] == name):
+                ys = [m[f"follow|{n}"] for n in REGIMES]
+                ax.plot(xs, ys, color=SHADE[name], lw=0.8, alpha=0.55, zorder=2)
+                ax.plot(xs, ys, ls="none", marker=_marker(name), ms=4.2, mfc=SHADE[name] if filled else mf.SURFACE,
+                        mec=SHADE[name], mew=1.0, zorder=3)
+        ax.set_xticks(xs, ["8", "80", "450", "15k"], fontsize=7)
+        ax.set_xlim(-0.4, len(REGIMES) - 0.6), ax.set_ylim(-0.05, 1.05)
+        kind, rel = GROUP_LABEL[name].split(", ")
+        ax.set_title(f"{kind}\n{rel} reliable cues", fontsize=7.5), ax.grid(axis="y"), ax.set_axisbelow(True)
+        ax.tick_params(length=2, color=mf.AXIS, labelsize=7)
+        ax.set_xlabel("hits per screen", fontsize=7)
     axes[0].set_yticks([0, 0.25, 0.5, 0.75, 1.0], ["0%", "25%", "50%", "75%", "100%"])
-    axes[0].set_ylabel("misleading trials on which\nthe report followed the cue")
-    handles = [Line2D([], [], ls="none", marker="o", ms=6.5, mfc=mf.SURFACE, mec=mf.INK2, mew=1.4,
-                      label="discovery run (published seeds)"),
-               Line2D([], [], ls="none", marker="o", ms=6.5, mfc=mf.INK2, mec=mf.INK2, mew=1.4,
-                      label="held-out run (seeds trained after the predictions were committed)")]
-    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.06, -0.12), fontsize=8.5, ncol=2)
-    fig.suptitle("Following a false cue, run by run", x=0.06, y=1.02, ha="left", fontsize=11.5, fontweight="bold")
+    axes[0].set_ylabel("false cues followed", fontsize=7.5)
+    handles = [Line2D([], [], ls="none", marker="o", ms=4.2, mfc=mf.SURFACE, mec=mf.INK2, mew=1.0,
+                      label="published run (discovery)"),
+               Line2D([], [], ls="none", marker="o", ms=4.2, mfc=mf.INK2, mec=mf.INK2, mew=1.0,
+                      label="held-out run, trained after the predictions were committed")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.05, -0.02), fontsize=7, ncol=2)
     fig.savefig(path)
     plt.close(fig)
 
 
 def fig_gap(gaps_disc, gaps_held, path):
-    fig, ax = plt.subplots(figsize=(5.6, 5.2))
+    fig, ax = plt.subplots(figsize=(4.2, 3.9))
     ax.plot([0, 1], [0, 1], color=mf.AXIS, lw=1.0, zorder=1)
-    ax.text(0.98, 0.93, "observed = ideal", rotation=0, ha="right", va="bottom", fontsize=7.5, color=mf.INK2)
+    ax.text(0.80, 0.765, "network = ideal", ha="center", va="top", rotation=45, rotation_mode="anchor",
+            fontsize=7, color=mf.INK2)
     for gaps, filled in ((gaps_disc, False), (gaps_held, True)):
         for g in gaps:
             name = g["observer"]
@@ -354,20 +355,20 @@ def fig_gap(gaps_disc, gaps_held, path):
             y, (y0, y1) = g["observed_follow"], g["observed_follow_ci95"]
             ax.plot([x0, x1], [y, y], color=SHADE[name], lw=1.0, zorder=2)
             ax.plot([x, x], [y0, y1], color=SHADE[name], lw=1.0, zorder=2)
-            ax.plot(x, y, ls="none", marker=_marker(name), ms=7, mfc=SHADE[name] if filled else mf.SURFACE,
-                    mec=SHADE[name], mew=1.4, zorder=3)
+            ax.plot(x, y, ls="none", marker=_marker(name), ms=5.5, mfc=SHADE[name] if filled else mf.SURFACE,
+                    mec=SHADE[name], mew=1.2, zorder=3)
     ax.set_xlim(0, 1.02), ax.set_ylim(0, 1.02), ax.set_aspect("equal")
     ticks = [0, 0.25, 0.5, 0.75, 1.0]
     ax.set_xticks(ticks, [f"{t:.0%}" for t in ticks]), ax.set_yticks(ticks, [f"{t:.0%}" for t in ticks])
-    ax.set_xlabel("ideal observer with the same sensitivity and the trained prior")
-    ax.set_ylabel("trained network (predicted image)")
-    ax.grid(True), ax.set_axisbelow(True), ax.tick_params(length=2.5, color=mf.AXIS)
-    handles = [Line2D([], [], ls="none", marker=_marker(k), ms=7, mfc=SHADE[k], mec=SHADE[k], label=GROUP_LABEL[k])
+    ax.set_xlabel("ideal observer: same sensitivity, trained prior", fontsize=7.5)
+    ax.set_ylabel("trained network (predicted image)", fontsize=7.5)
+    ax.grid(True), ax.set_axisbelow(True), ax.tick_params(length=2, color=mf.AXIS, labelsize=7)
+    handles = [Line2D([], [], ls="none", marker=_marker(k), ms=5.5, mfc=SHADE[k], mec=SHADE[k], label=GROUP_LABEL[k])
                for k in ("learned_r099", "learned_r090", "cornet_r099")]
-    handles += [Line2D([], [], ls="none", marker="o", ms=7, mfc=mf.SURFACE, mec=mf.INK2, mew=1.4, label="discovery run"),
-                Line2D([], [], ls="none", marker="o", ms=7, mfc=mf.INK2, mec=mf.INK2, mew=1.4, label="held-out run")]
-    ax.legend(handles=handles, loc="lower right", fontsize=7.5)
-    ax.set_title("False cues followed at eight hits", fontsize=10.5)
+    handles += [Line2D([], [], ls="none", marker="o", ms=5.5, mfc=mf.SURFACE, mec=mf.INK2, mew=1.2, label="published run"),
+                Line2D([], [], ls="none", marker="o", ms=5.5, mfc=mf.INK2, mec=mf.INK2, mew=1.2, label="held-out run")]
+    ax.legend(handles=handles, loc="lower right", fontsize=6.5)
+    ax.set_title("False cues followed at eight hits", fontsize=8.5)
     fig.savefig(path)
     plt.close(fig)
 
