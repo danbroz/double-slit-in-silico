@@ -1,0 +1,39 @@
+{
+ "title": "Experiment 2 held-out replication: registered predictions",
+ "registered": "2026-12-19, committed before any held-out network was trained",
+ "registered_by": "Anthropic Claude Opus 5.5 Max, working with Daniel Broz",
+ "scored_by": "heldout_analysis.py (evaluate_predictions and ideal_gap), unchanged after this commit",
+ "held_out_runs": {
+  "learned_r100": [3, 4, 5, 6, 7, 8, 9],
+  "learned_r099": [3, 4, 5, 6, 7, 8, 9],
+  "learned_r090": [3, 4, 5, 6, 7, 8, 9],
+  "cornet_r100": [1, 2],
+  "cornet_r099": [1, 2]
+ },
+ "predictions": [
+  {"id": "H1", "threshold": 0.85,
+   "statement": "At 8 hits, every held-out network trained from scratch with 100% or 99% reliable cues reports the cued pattern on at least 85% of its 200 misleading trials."},
+  {"id": "H2", "threshold": 0.50,
+   "statement": "At 8 hits, every held-out network trained from scratch with 90% reliable cues reports the cued pattern on fewer than 50% of its misleading trials."},
+  {"id": "H3", "max_follow_count": 1,
+   "statement": "At 15,000 hits, no held-out run (from scratch or CORnet-S) reports the cued pattern on more than 1 of its 200 misleading trials."},
+  {"id": "H4", "min_difference": 0.50,
+   "statement": "At 8 hits, in every held-out network trained from scratch with 100% or 99% reliable cues, the rate of following a false cue exceeds the error rate without a cue by at least 50 percentage points."},
+  {"id": "H5",
+   "statement": "At 8 hits, the mean rate of following a false cue across held-out networks trained from scratch is ordered 100% >= 99% > 90% training reliability."},
+  {"id": "H6", "r090_below": 13, "strong_range": [10, 2000],
+   "statement": "For each held-out network trained from scratch, the final report stops following a false cue (falls below 50% on the 18-level sweep) below 13 hits at 90% reliability and between 10 and 2,000 hits at 99% and 100% reliability, in both conflict directions."},
+  {"id": "H7", "max_error": 0.01,
+   "statement": "At 8 hits, every held-out network trained from scratch errs on at most 1% of correctly cued trials."},
+  {"id": "H8", "min_span": 0.30,
+   "statement": "At 450 hits, the rates of following a false cue among the seven held-out networks trained with 100% reliable cues span at least 30 percentage points."},
+  {"id": "H9", "threshold": 0.85,
+   "statement": "At 8 hits, each held-out CORnet-S run reports the cued pattern on at least 85% of its misleading trials."},
+  {"id": "B1", "min_median_gap": 0.10,
+   "statement": "For networks trained from scratch with 99% reliable cues, the median held-out gap between observed and ideal-observer rates of following a false cue at 8 hits (predicted image, matched sensitivity) is at least +0.10."},
+  {"id": "B2", "min_difference": 0.15,
+   "statement": "The median held-out gap at 99% reliability exceeds the median held-out gap at 90% reliability by at least 0.15."},
+  {"id": "B3", "max_abs_median_gap": 0.10,
+   "statement": "For networks trained from scratch with 90% reliable cues, the median held-out gap lies within plus or minus 0.10."}
+ ]
+}

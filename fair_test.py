@@ -25,6 +25,7 @@ Usage
     python fair_test.py list
     python fair_test.py run --observer learned_r099 --seed 0
     python fair_test.py all                       # every observer and seed, in parallel
+    python fair_test.py all --only learned_r100 --seeds 3 4 --out results_heldout   # extra seeds elsewhere
     python fair_test.py calibrate                 # ideal observer with assumed efficiencies
     python make_fair_figures.py                   # figures + tables from results_fair/
 """
@@ -518,7 +519,7 @@ def cmd_run(args):
 def cmd_all(args):
     out = Path(args.out)
     (out / "logs").mkdir(parents=True, exist_ok=True)
-    jobs = [(name, seed) for name, spec in OBSERVERS.items() for seed in spec["seeds"]
+    jobs = [(name, seed) for name, spec in OBSERVERS.items() for seed in (args.seeds or spec["seeds"])
             if not args.only or name in args.only]
     pending, running, failed = list(jobs), [], []
     while pending or running:
@@ -619,6 +620,9 @@ def main():
         else:
             p.add_argument("--jobs", type=int, default=12)
             p.add_argument("--only", nargs="*", help="subset of observer names")
+            p.add_argument("--seeds", type=int, nargs="*",
+                           help="seed indices to run instead of each observer's registered seeds "
+                                "(the held-out replication uses 3-9 for learned and 1-2 for CORnet-S observers)")
     c = sub.add_parser("calibrate")
     c.add_argument("--out", default=str(OUT))
     c.add_argument("--efficiencies", type=float, nargs="*", default=[0.5, 0.05, 0.005])

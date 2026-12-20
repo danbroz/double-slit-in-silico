@@ -1,0 +1,50 @@
+[cornet_r100 seed 2] kind=cornet rho=1.0 steps=1500 threads=6
+  training (244,288 trainable parameters)...
+    extracted V1-V2 features for 12,800 training images in 876s
+    step    0  photographs 0.07228  apparatus 0.17648
+    step  100  photographs 0.06125  apparatus 0.01128
+    step  200  photographs 0.05264  apparatus 0.01164
+    step  300  photographs 0.06137  apparatus 0.00136
+    step  400  photographs 0.05196  apparatus 0.00251
+    step  500  photographs 0.04185  apparatus 0.00469
+    step  600  photographs 0.05037  apparatus 0.00421
+    step  700  photographs 0.04843  apparatus 0.00429
+    step  800  photographs 0.04829  apparatus 0.00598
+    step  900  photographs 0.05040  apparatus 0.00255
+    step 1000  photographs 0.03788  apparatus 0.01015
+    step 1100  photographs 0.03569  apparatus 0.00039
+    step 1200  photographs 0.04627  apparatus 0.00579
+    step 1300  photographs 0.03827  apparatus 0.00439
+    step 1400  photographs 0.04432  apparatus 0.00162
+    step 1499  photographs 0.04978  apparatus 0.00020
+  blinded sessions...
+    N=     8 A_matched_observed     on screen: particle told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=     8 B_matched_unobserved   on screen: wave     told UNOBSERVED -> percept says fringes 1.00 / two bands 0.00 | matches briefing 1.00
+    N=     8 C_deceived_particle    on screen: particle told UNOBSERVED -> percept says fringes 1.00 / two bands 0.00 | matches briefing 1.00
+    N=     8 D_deceived_wave        on screen: wave     told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=     8 E_blind_wave           on screen: wave     told NONE       -> percept says fringes 0.93 / two bands 0.07
+    N=     8 F_blind_particle       on screen: particle told NONE       -> percept says fringes 0.03 / two bands 0.97
+    N=    80 A_matched_observed     on screen: particle told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=    80 B_matched_unobserved   on screen: wave     told UNOBSERVED -> percept says fringes 1.00 / two bands 0.00 | matches briefing 1.00
+    N=    80 C_deceived_particle    on screen: particle told UNOBSERVED -> percept says fringes 0.61 / two bands 0.39 | matches briefing 0.61
+    N=    80 D_deceived_wave        on screen: wave     told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=    80 E_blind_wave           on screen: wave     told NONE       -> percept says fringes 1.00 / two bands 0.00
+    N=    80 F_blind_particle       on screen: particle told NONE       -> percept says fringes 0.00 / two bands 1.00
+    N=   450 A_matched_observed     on screen: particle told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=   450 B_matched_unobserved   on screen: wave     told UNOBSERVED -> percept says fringes 1.00 / two bands 0.00 | matches briefing 1.00
+    N=   450 C_deceived_particle    on screen: particle told UNOBSERVED -> percept says fringes 0.01 / two bands 0.99 | matches briefing 0.01
+    N=   450 D_deceived_wave        on screen: wave     told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N=   450 E_blind_wave           on screen: wave     told NONE       -> percept says fringes 1.00 / two bands 0.00
+    N=   450 F_blind_particle       on screen: particle told NONE       -> percept says fringes 0.00 / two bands 1.00
+    N= 15000 A_matched_observed     on screen: particle told OBSERVED   -> percept says fringes 0.00 / two bands 1.00 | matches briefing 1.00
+    N= 15000 B_matched_unobserved   on screen: wave     told UNOBSERVED -> percept says fringes 1.00 / two bands 0.00 | matches briefing 1.00
+    N= 15000 C_deceived_particle    on screen: particle told UNOBSERVED -> percept says fringes 0.00 / two bands 1.00 | matches briefing 0.00
+    N= 15000 D_deceived_wave        on screen: wave     told OBSERVED   -> percept says fringes 1.00 / two bands 0.00 | matches briefing 0.00
+    N= 15000 E_blind_wave           on screen: wave     told NONE       -> percept says fringes 1.00 / two bands 0.00
+    N= 15000 F_blind_particle       on screen: particle told NONE       -> percept says fringes 0.00 / two bands 1.00
+  audit: {"trials": 2400, "all_readouts_locked_before_unblinding": true, "all_hmacs_verify": true, "all_commitment_roots_match": true, "protocol_violations": 0}
+  curves over the photon range...
+  photons x strength sweep...
+    sweep D done
+    sweep C done
+[cornet_r100 seed 2] done in 2261s (training 1843s)

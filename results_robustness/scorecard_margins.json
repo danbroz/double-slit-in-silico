@@ -1,0 +1,111 @@
+{
+ "Fringes build up": {
+  "pass_mark": 0.5,
+  "direction": "min",
+  "interval": {
+   "above": 0.03201,
+   "up_to": 0.8828,
+   "text": "any mark above 0.03201 and at most 0.8828"
+  },
+  "passes": {
+   "quantum wave": 0.8828,
+   "pilot wave": 0.8836,
+   "classical wave": 0.8828
+  },
+  "fails": {
+   "particles only": 0.03201
+  },
+  "not_set_by_mark": []
+ },
+ "Fringes go when the path is marked": {
+  "pass_mark": 0.1,
+  "direction": "max",
+  "interval": {
+   "from": 0.0259,
+   "below": null,
+   "text": "any mark of at least 0.0259"
+  },
+  "passes": {
+   "quantum wave": 2.418e-14,
+   "pilot wave": 0.0259,
+   "classical wave": 6.431e-05
+  },
+  "fails": {},
+  "not_set_by_mark": [
+   "particles only: fails because there are no fringes before marking"
+  ]
+ },
+ "One quantum, never two detectors": {
+  "pass_mark": 0.5,
+  "direction": "max",
+  "interval": {
+   "from": 0.0,
+   "below": 1.0,
+   "text": "any mark from 0 up to but not including 1"
+  },
+  "passes": {
+   "quantum wave": 0.0,
+   "pilot wave": 0.0,
+   "particles only": 0.0
+  },
+  "fails": {
+   "classical wave": 1.0
+  },
+  "not_set_by_mark": []
+ },
+ "Two quanta leave together": {
+  "pass_mark": 0.25,
+  "direction": "max",
+  "interval": {
+   "from": 0.011,
+   "below": 0.5033,
+   "text": "any mark from 0.011 up to but not including 0.5033"
+  },
+  "passes": {
+   "quantum wave": 0.006599,
+   "pilot wave": 0.011
+  },
+  "fails": {
+   "particles only": 1.0,
+   "classical wave": 0.5033
+  },
+  "not_set_by_mark": []
+ },
+ "Bell test": {
+  "pass_mark": 2.2,
+  "direction": "above",
+  "interval": {
+   "from": 2.0,
+   "below": 2.8115,
+   "text": "any mark from 2 up to but not including 2.812"
+  },
+  "passes": {
+   "quantum wave": 2.8284,
+   "pilot wave": 2.8115
+  },
+  "fails": {
+   "particles only": 2.0,
+   "classical wave": 2.0
+  },
+  "not_set_by_mark": []
+ },
+ "Straight tracks": {
+  "pass_mark": 0.8,
+  "direction": "min",
+  "interval": {
+   "above": 0.08333,
+   "up_to": 0.9866,
+   "text": "any mark above 0.08333 and at most 0.9866"
+  },
+  "passes": {
+   "quantum wave": 0.9866,
+   "particles only": 1.0
+  },
+  "fails": {
+   "classical wave": 0.08333
+  },
+  "not_set_by_mark": [
+   "pilot wave: not simulated"
+  ]
+ }
+}
